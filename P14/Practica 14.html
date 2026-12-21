@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarea 14 AFH</title>
+  <style>
+    :root {
+      --bg-page: #e5e7eb;
+      --paper: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --accent: #1d4ed8;
+      --panel-bg: #181a1f;
+      --panel-card: #22252c;
+      --panel-border: #343842;
+      --panel-text: #f3f4f6;
+      --panel-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 12px;
+      background: var(--bg-page);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+    }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 24px;
+      padding: 18mm 16mm;
+      background: var(--paper);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+      page-break-after: always;
+    }
+
+    .sheet:last-child {
+      page-break-after: auto;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    h2 {
+      margin: 18px 0 10px;
+      font-size: 18px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    h3 {
+      margin: 14px 0 6px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0 0 10px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 180px 1fr 220px;
+      gap: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #f9fafb;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+
+    .meta-grid ul {
+      margin: 4px 0 0;
+      padding-left: 16px;
+    }
+
+    .hw-summary {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hw-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .hw-box strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .guardrails {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #f9fafb;
+      font-size: 13px;
+    }
+
+    /* Mockup oscuro para capturas de la página 2 */
+    .ui-mock {
+      background: var(--panel-bg);
+      color: var(--panel-text);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 10px 0 14px;
+      border: 1px solid var(--panel-border);
+      font-size: 12.5px;
+    }
+
+    .ui-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .ui-mem {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel-card);
+      border: 1px solid var(--panel-border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .badge {
+      background: #374151;
+      color: #e5e7eb;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      margin-left: 6px;
+    }
+
+    .slider-row {
+      margin-bottom: 12px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .slider-sub {
+      color: var(--panel-muted);
+      font-size: 11px;
+    }
+
+    .val-box {
+      background: var(--panel-card);
+      border: 1px solid #3b82f6;
+      border-radius: 5px;
+      padding: 3px 10px;
+      min-width: 68px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .val-box.neutral {
+      border-color: var(--panel-border);
+    }
+
+    .track {
+      position: relative;
+      height: 5px;
+      background: #374151;
+      border-radius: 999px;
+    }
+
+    .fill {
+      height: 100%;
+      background: #2563eb;
+      border-radius: 999px;
+    }
+
+    .fill.gray {
+      background: #6b7280;
+    }
+
+    .thumb {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #3b82f6;
+    }
+
+    .thumb.gray {
+      background: #9ca3af;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 12.5px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f3f4f6;
+      font-weight: 700;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .exp-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      background: #fafafa;
+      font-size: 13px;
+    }
+
+    .quote {
+      font-style: italic;
+      margin: 6px 0;
+    }
+
+    .metrics {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .sheet {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 12mm;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Página 1 -->
+  <section class="sheet">
+    <h1>Tarea 14</h1>
+    <h2>1. Hardware</h2>
+
+    <div class="meta-grid">
+    
+   <img src="Captura hardware.png" height="500px" width="650px"> 
+      
+     
+    </div>
+
+   
+  </section>
+
+  <!-- Página 2 -->
+  <section class="sheet">
+    <h2>2. Carga</h2>
+    <p>En mi caso, al ser el grupo 9, los modelos que he tenido que usar son el <strong>Qwen3 Q4_K_M</strong> y <strong>Q8_0</strong>.</p>
+
+    <div class="ui-mock">
+      <div class="ui-top">
+        <span>&lt;</span>
+        <span>Qwen3 0.6B</span>
+        <span></span>
+      </div>
+      <div class="ui-mem">
+        <span>Estimated Memory Usage <span class="badge">Beta</span></span>
+        <span>GPU <strong>597.74 MB</strong> &nbsp; Total <strong>597.74 MB</strong></span>
+      </div>
+      <div class="slider-row">
+        <div class="slider-head">
+          <div>
+            <div>Longitud del Contexto (?)</div>
+            <div class="slider-sub">Model supports up to 40960 tokens</div>
+          </div>
+          <div class="val-box">4096</div>
+        </div>
+        <div class="track">
+          <div class="fill" style="width: 48%;"></div>
+          <div class="thumb" style="left: 48%;"></div>
+        </div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-head">
+          <div>Descarga a GPU (?)</div>
+          <div class="val-box neutral">28</div>
+        </div>
+        <div class="track">
+          <div class="fill gray" style="width: 98%;"></div>
+          <div class="thumb gray" style="left: 98%;"></div>
+        </div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-head">
+          <div>CPU Thread Pool Size (?)</div>
+          <div class="val-box neutral">4</div>
+        </div>
+        <div class="track">
+          <div class="fill gray" style="width: 58%;"></div>
+          <div class="thumb gray" style="left: 58%;"></div>
+        </div>
+      </div>
+    </div>
+    <p>Esta es la configuración con 4096 tokens de contexto.</p>
+
+    <div class="ui-mock">
+      <div class="ui-top">
+        <span>&lt;</span>
+        <span>Qwen3 0.6B</span>
+        <span></span>
+      </div>
+      <div class="ui-mem">
+        <span>Estimated Memory Usage <span class="badge">Beta</span></span>
+        <span>GPU <strong>1.34 GB</strong> &nbsp; Total <strong>1.34 GB</strong></span>
+      </div>
+      <div class="slider-row">
+        <div class="slider-head">
+          <div>
+            <div>Longitud del Contexto (?)</div>
+            <div class="slider-sub">Model supports up to 40960 tokens</div>
+          </div>
+          <div class="val-box">32768</div>
+        </div>
+        <div class="track">
+          <div class="fill" style="width: 90%;"></div>
+          <div class="thumb" style="left: 90%;"></div>
+        </div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-head">
+          <div>Descarga a GPU (?)</div>
+          <div class="val-box neutral">28</div>
+        </div>
+        <div class="track">
+          <div class="fill gray" style="width: 98%;"></div>
+          <div class="thumb gray" style="left: 98%;"></div>
+        </div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-head">
+          <div>CPU Thread Pool Size (?)</div>
+          <div class="val-box neutral">4</div>
+        </div>
+        <div class="track">
+          <div class="fill gray" style="width: 58%;"></div>
+          <div class="thumb gray" style="left: 58%;"></div>
+        </div>
+      </div>
+    </div>
+    <p>Y esta es la configuración con 32768 tokens.</p>
+  </section>
+
+  <!-- Página 3 -->
+  <section class="sheet">
+    <h2>Benchmark</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Pregunta</th>
+          <th class="num">Qwen3 Q4_K_M: 1.er token</th>
+          <th class="num">Qwen3 Q4_K_M: tok/s</th>
+          <th class="num">Qwen3 Q8_0: 1.er token</th>
+          <th class="num">Qwen3 Q8_0: tok/s</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. Fotosíntesis</td>
+          <td class="num">0,03s</td>
+          <td class="num">220.63</td>
+          <td class="num">0,12s</td>
+          <td class="num">247.08</td>
+        </tr>
+        <tr>
+          <td>2. Cinco consejos</td>
+          <td class="num">0,06s</td>
+          <td class="num">192.15</td>
+          <td class="num">0,02s</td>
+          <td class="num">217.92</td>
+        </tr>
+        <tr>
+          <td>3. Traducción</td>
+          <td class="num">0,06 s</td>
+          <td class="num">130.6</td>
+          <td class="num">0,01s</td>
+          <td class="num">172.6</td>
+        </tr>
+        <tr>
+          <td>4. Tren</td>
+          <td class="num">0,02 s</td>
+          <td class="num">263.2</td>
+          <td class="num">0,06s</td>
+          <td class="num">230.23</td>
+        </tr>
+        <tr>
+          <td>5. Poema</td>
+          <td class="num">0,02 s</td>
+          <td class="num">261.16</td>
+          <td class="num">0,02s</td>
+          <td class="num">232.25</td>
+        </tr>
+        <tr>
+          <td><strong>Media</strong></td>
+          <td class="num"><strong>0,034 s</strong></td>
+          <td class="num"><strong>213.548</strong></td>
+          <td class="num"><strong>4.6s</strong></td>
+          <td class="num"><strong>221.016</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Página 4 -->
+  <section class="sheet">
+    <h2>4. Muestreo</h2>
+    <p>Al ser del grupo 9, el objeto del cuento era una bicicleta sin frenos.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Ajuste</th>
+          <th>Cómo empieza la historia</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Temperatura 0,2</td>
+          <td>En la ciudad de San Francisco, había una bicicleta que no tenía frenos</td>
+        </tr>
+        <tr>
+          <td>Temperatura 1</td>
+          <td>En la ciudad de San Francisco, había una figura muy joven y única que llevaba una bicicleta sin frenos</td>
+        </tr>
+        <tr>
+          <td>Temperatura 1,6</td>
+          <td>En una ciudad bonita, en la que ya se habían construido multitudes de bicicletas con frenos modernos, había una figura muy joven y única...</td>
+        </tr>
+        <tr>
+          <td>Temperatura 1 + Top K 1</td>
+          <td>En la ciudad de San Francisco, había una figura muy joven y única que llevaba una bicicleta sin frenes. Un día, se encontró con otro muchacho que le daba consejos sobre cómo usar esa bicicleta sin frenes</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5. Documento</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Pregunta</th>
+          <th>Respuesta</th>
+          <th>Respuesta correcta</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>¿Cuánto paga un grupo de 48 alumnos con 5 profesores?</td>
+          <td>No puedo determinar cuánto pagan un grupo de 48 alumnos con 5 profesores sin más información específica sobre el valor de cada pago o la cantidad total. Si tienes alguna pregunta relacionada, por favor compartes más detalles para que pueda ayudarte mejor.</td>
+          <td>138,40 €</td>
+        </tr>
+        <tr>
+          <td>¿Qué hay que hacer con el móvil en la cúpula?</td>
+          <td>En la cúpula, generalmente se usan los móviles como herramientas de comunicación y navegación.</td>
+          <td>Ponerlo en modo avión</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Página 5 -->
+  <section class="sheet">
+    <table>
+      <thead>
+        <tr>
+          <th>Pregunta</th>
+          <th>Respuesta</th>
+          <th>Respuesta correcta</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>¿Qué sesión tiene lengua de signos?</td>
+          <td>Si te refieres a un contexto específico (por ejemplo, en un planeta alienígenio o en una cultura específica), sería recomendable que especifiques más detalles para que pueda ayudarte con el contenido adecuado..</td>
+          <td>La de los domingos a las 11.30, &lt;&lt;&lt;Viaje a Proxima&gt;&gt;</td>
+        </tr>
+        <tr>
+          <td>¿Tiene aparcamiento el planetario? (no está en el texto)</td>
+          <td>La "séptima lenguaje" es un lenguaje que se usa en la cultura indígena de los Amazonas, y se basa en las señales del cuerpo. En este contexto, una sesión con lengua de signos podría ser una práctica para aprender a comunicarse con personas de diferentes culturas o para desarrollar habilidades de interacción cultural. Si necesitas más información específica sobre cómo se practica o qué actividades se realizan con esta lengua, ¡por favor, compartas más detalles!.</td>
+          <td>No tengo acceso a información específica del reglamento-planetario.txt para confirmar si el planetario tiene aparcamiento. Si necesitas ayuda con un tema relacionado, por favor especifícalo!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>7. Experimento</h2>
+    <p>Nuestro experimento consiste en, a temperatura 1, pedir el cuento dos veces con una semilla aleatoria y otras 2 veces con la semilla 42.</p>
+  </section>
+
+  <!-- Página 6 -->
+  <section class="sheet">
+    <h3>Experimentos Con Seed 42</h3>
+    <div class="exp-card">
+      <p class="quote">"En la ciudad de San Francisco, había una bicicleta que no tenía frenos. Era una figura muy joven y tenía un estilo único. Un día, se encontró con un grupo de amigos que querían aprender a usar su bicicleta. Con paciencia, aprendió a manejarla sin frenos. En el camino, compartió sus experiencias y logró convertirse en parte de la comunidad."</p>
+      <p>Este principio puede adaptarse según el contexto del cuento.</p>
+      <div class="metrics">302.16 tok/sec · 111 tokens · 0.03s · Stop reason: EOS Token Found</div>
+    </div>
+
+    <div class="exp-card">
+      <p class="quote">"En la ciudad de San Francisco, vivía un niño llamado Max. Su hermana menor, Lila, siempre se encerraba en su cama y no se abrazaba a nadie. Pero un día, mientras caminaba por el parque, encontró una bicicleta sin frenos que había estado esperándola. Con la paciencia de un niño, Max la usó para llegar a casa. Al final, cuando llegaron, Lila se abrazó al niño y lo besó con amor."</p>
+      <p>Este principio puede adaptarse según el contexto del cuento, incluyendo detalles personales o una historia más detallada.</p>
+      <div class="metrics">0.05s · Stop reason: EOS Token Found · 304.08 tok/sec · 150 tokens</div>
+    </div>
+
+    <h3>Experimento con seed aleatoria</h3>
+    <div class="exp-card">
+      <p class="quote">"En la ciudad de San Francisco, había una bicicleta que no tenía frenos. Era una figura muy joven y tenía un estilo único. Un día, se encontró con un grupo de amigos que querían aprender a usar su bicicleta. Con paciencia, aprendió a manejarla sin frenos. En el camino, compartió sus experiencias y logró convertirse en parte de la comunidad."</p>
+      <p>Este principio puede adaptarse según el contexto del cuento.</p>
+      <div class="metrics">302.19 tok/sec · 111 tokens · 0.03s · Stop reason: EOS Token Found</div>
+    </div>
+
+    <div class="exp-card">
+      <p class="quote">"En la ciudad de San Francisco, vivía un niño llamado Max. Su hermana menor, Lila, siempre se encerraba en su cama y no se abrazaba a nadie. Pero un día, mientras caminaba por el parque, encontró una bicicleta sin frenos que había estado esperándola. Con la paciencia de un niño, Max la usó para llegar a casa. Al final, cuando llegaron, Lila se abrazó al niño y lo besó con amor."</p>
+    </div>
+  </section>
+
+  <!-- Página 7 -->
+  <section class="sheet">
+    <div class="exp-card">
+      <p>Este principio puede adaptarse según el contexto del cuento, incluyendo detalles personales o una historia más detallada.</p>
+      <div class="metrics">301.28 tok/sec · 150 tokens · 0.05s · Stop reason: EOS Token Found</div>
+    </div>
+  </section>
+
+</body>
+</html>
